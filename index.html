@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Selectors Practice</title>
+
+    <style>
+
+        /* 1. Descendant Selector */
+        div p {
+            color: red;
+        }
+
+        /* 2. Child Selector */
+        .child > p {
+            color: blue;
+        }
+
+        /* 3. General Sibling Selector */
+        h2 ~ p {
+            color: green;
+        }
+
+        /* 4. Adjacent Sibling Selector */
+        h3 + p {
+            background-color: yellow;
+        }
+
+        /* 5. :is() Selector */
+        .is-example :is(h1, h2, p) {
+            background-color: purple;
+            color: white;
+        }
+
+        /* 6. :where() Selector */
+        .where-example :where(h1, h2, p) {
+            color: darkorange;
+        }
+
+        /* 7. :not() Selector */
+        .not-example p:not(.special) {
+            background-color: lightblue;
+            color:red;
+        }
+
+        /* 8. :empty Selector */
+        .empty-box:empty {
+            width: 100px;
+            height: 50px;
+            background-color: red;
+        }
+
+        /* 9. Required and Optional */
+        input:required {
+            background-color: lightcoral;
+        }
+
+        input:optional {
+            background-color: lightgreen;
+        }
+
+        /* 10. Enabled and Disabled */
+        input:enabled {
+            border: green;
+        }
+
+        input:disabled {
+            background-color: black;
+        }
+
+        /* 11. Checked Selector */
+        input[type="checkbox"]:checked {
+            accent-color: lightgreen;
+        }
+
+        /* 12. nth-child */
+        .list1 li:nth-child(2) {
+            background-color: yellow;
+            color: red;
+        }
+
+        /* 13. nth-of-type */
+        .list2 p:nth-of-type(2) {
+            background-color: lightblue;
+            color: red;
+        }
+
+        /* 14. First and Last Child */
+        .list3 li:first-child {
+            background-color: lightgreen;
+            color: red;
+        }
+
+        .list3 li:last-child {
+            background-color: yellowgreen;
+            color: blue;
+        }
+
+        /* 15. Odd and Even */
+        .list4 li:nth-child(odd) {
+            background-color: red;
+            color: black;
+        }
+
+        .list4 li:nth-child(even) {
+            background-color: blue;
+            color:white;
+        }
+
+        /* 16. Attribute Selector */
+        input[type] {
+            padding: 5px;
+        }
+
+        /* 17. Exact Attribute Value */
+        input[type="email"] {
+            border: 2px solid blue;
+        }
+
+        /* 18. Attribute Starts With */
+        a[href^="https"] {
+            color: green;
+        }
+
+        /* 19. Attribute Ends With */
+        a[href$=".in"] {
+            background-color: yellow;
+        }
+
+        /* 20. Attribute Contains */
+        a[href*="10000coders"] {
+            color:orange;
+        }
+
+        /* 21. Hover Selector */
+        button:hover {
+            background-color: blue;
+            color: white;
+        }
+
+        /* 22. Active Selector */
+        button:active {
+            background-color: red;
+        }
+
+        /* 23. Focus Selector */
+        .focus-input:focus {
+            border: 2px solid red;
+            outline: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS SELECTOR PRACTICE</h1>
+
+    <hr>
+
+    <h2>Descendant Selector</h2>
+    <div>
+        <p>Apple</p>
+        <section>
+            <p>Banana</p>
+        </section>
+        <p>Grapes</p>
+    </div>
+
+    <hr>
+
+    <h2> child selector</h2>
+    <div class="child">
+        <p>Apple</p>
+        <section>
+            <p>Banana</p>
+        </section>
+        <p>Grapes</p>
+    </div>
+
+    <hr>
+
+    <h2> general sibling selector</h2>
+    <div>
+        <h2>Fruits</h2>
+        <p>Apple</p>
+        <p>Banana</p>
+        <p>Grapes</p>
+    </div>
+
+    <hr>
+
+    <h2> Aadjacent sibling selector</h2>
+    <h3>Heading</h3>
+    <p>Apple</p>
+    <p>Banana</p>
+
+    <hr>
+
+    <h2> :is() Selector</h2>
+    <div class="is-example">
+        <h1>Heading One</h1>
+        <h2>Heading Two</h2>
+        <p>Paragraph</p>
+    </div>
+
+    <hr>
+
+    <h2> :where() Selector</h2>
+    <div class="where-example">
+        <h1>Heading One</h1>
+        <h2>Heading Two</h2>
+        <p>Paragraph</p>
+    </div>
+
+    <hr>
+
+    <h2> :not() Selector</h2>
+    <div class="not-example">
+        <p>Apple</p>
+        <p class="special">Banana</p>
+        <p>Mango</p>
+    </div>
+
+    <hr>
+
+    <h2> :empty Selector</h2>
+    <div class="empty-box"></div>
+    <div class="empty-box">Hello</div>
+
+    <hr>
+
+    <h2> Required and Optional selectors</h2>
+    <input type="text" placeholder="Required name" required>
+    <input type="text" placeholder="Optional name">
+
+    <hr>
+
+    <h2> Enabled and Disabled selectors </h2>
+    <input type="text" placeholder="Enabled input">
+    <input type="text" placeholder="Disabled input" disabled>
+
+    <hr>
+
+    <h2>Checked Selector</h2>
+    <input type="checkbox" id="agree">
+    <label for="agree">I agree to terms and conditions</label>
+
+    <hr>
+
+    <h2> nth child Selector</h2>
+    <ul class="list1">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Mango</li>
+        <li>Grapes</li>
+    </ul>
+
+    <hr>
+
+    <h2> nth-of-type Selector</h2>
+    <div class="list2">
+        <h3>Heading One</h3>
+        <p>Paragraph One</p>
+        <h3>Heading Two</h3>
+        <p>Paragraph Two</p>
+        <p>Paragraph Three</p>
+    </div>
+
+    <hr>
+
+    <h2> First and Last Child</h2>
+    <ul class="list3">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Mango</li>
+        <li>Grapes</li>
+    </ul>
+
+    <hr>
+
+    <h2> Odd and Even</h2>
+    <ul class="list4">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+        <li>Item 4</li>
+        <li>Item 5</li>
+        <li>Item 6</li>
+    </ul>
+
+    <hr>
+
+    <h2> Attribute Selector</h2>
+    <input type="text" placeholder="Name">
+    <input type="password" placeholder="Password">
+    <input type="email" placeholder="Email">
+
+    <hr>
+
+    <h2> Attribute Value Selectors</h2>
+    <a href="https://www.10000coders.in/">10000Coders</a><br>
+    <a href="https://www.amazon.in/">amazon</a><br>
+    <a href="https://www.instagram.com/">instagram</a><br>
+
+    <hr>
+
+    <h2> Hover Selector</h2>
+    <button>Move Mouse Here</button>
+
+    <hr>
+
+    <h2> Active Selector</h2>
+    <button>Click and Hold</button>
+
+    <hr>
+
+    <h2> Focus Selector</h2>
+    <input class="focus-input" type="text"
+           placeholder="Click here to focus">
+
+</body>
+</html>
